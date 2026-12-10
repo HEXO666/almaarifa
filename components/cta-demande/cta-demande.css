@@ -1,0 +1,36 @@
+/* ==========================================================================
+   cta-demande.css — Texte d'invitation + exemples de messages à gauche,
+   fiche de demande à droite (2 colonnes à partir de 960px).
+   ========================================================================== */
+
+.cta-demande__layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .cta-demande__layout {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+  }
+}
+
+.cta-demande__button {
+  margin-top: var(--space-2);
+}
+
+.cta-demande__examples-title {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.cta-demande__examples {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

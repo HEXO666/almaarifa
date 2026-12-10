@@ -1,0 +1,97 @@
+/* ==========================================================================
+   catalogue-search.css — En-tête du catalogue et champ de recherche
+   (style « papier » avec loupe et bouton Effacer).
+   ========================================================================== */
+
+.catalogue-search {
+  padding-top: var(--space-7);
+}
+
+.catalogue-search__form {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.catalogue-search__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.catalogue-search__box {
+  display: flex;
+  align-items: center;
+  padding: 0.3rem;
+  background: var(--color-paper);
+  border: 1px solid #B3A893;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.catalogue-search__box:focus-within {
+  border-color: var(--color-accent-deep);
+  outline: 3px solid rgba(162, 123, 92, 0.45);
+  outline-offset: 1px;
+}
+
+.catalogue-search__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-inline: var(--space-3) var(--space-2);
+  color: var(--color-accent-deep);
+}
+
+.catalogue-search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.25rem;
+  border: 0;
+  background: transparent;
+}
+
+.catalogue-search__input:focus {
+  outline: none; /* contour porté par la boîte */
+}
+
+/* On masque la petite croix native : notre bouton « Effacer » la remplace */
+.catalogue-search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.catalogue-search__clear {
+  flex: none;
+  padding: 0.45rem 0.8rem;
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--color-secondary);
+  cursor: pointer;
+}
+
+.catalogue-search__clear:hover {
+  background: var(--color-secondary);
+  color: var(--color-paper);
+}
+
+.catalogue-search__status {
+  margin: var(--space-4) 0 var(--space-5);
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* Aucun résultat : message bien visible */
+.catalogue-search__status--empty {
+  max-width: 620px;
+  margin-inline: auto;
+  padding: var(--space-4);
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: #7A2628;
+}

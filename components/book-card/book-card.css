@@ -1,0 +1,128 @@
+/* ==========================================================================
+   book-card.css — Fiche d'un livre, façon livre relié :
+   un « dos » en cuir coloré à gauche (avec bandes dorées), le papier à droite.
+   Mobile : auteur et catégorie sur une ligne ; dès 600px : séparés par un filet.
+   ========================================================================== */
+
+.book-card {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-paper);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* --- Le dos du livre --- */
+.book-card__spine {
+  position: relative;
+  flex: none;
+  width: 12px;
+  background: var(--spine-1);
+  box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.22);
+}
+
+.book-card__spine::before,
+.book-card__spine::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(217, 187, 155, 0.8);
+}
+
+.book-card__spine::before { top: 10px; }
+.book-card__spine::after  { top: 16px; }
+
+/* Couleur du dos (choisie d'après la référence par book-card.js) */
+.book-card--spine-1 .book-card__spine { background: var(--spine-1); }
+.book-card--spine-2 .book-card__spine { background: var(--spine-2); }
+.book-card--spine-3 .book-card__spine { background: var(--spine-3); }
+.book-card--spine-4 .book-card__spine { background: var(--spine-4); }
+.book-card--spine-5 .book-card__spine { background: var(--spine-5); }
+.book-card--spine-6 .book-card__spine { background: var(--spine-6); }
+
+/* --- Le contenu --- */
+.book-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.book-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.book-card__ref {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.book-card__title {
+  margin: 0 0 var(--space-1);
+  font-size: 1.12rem;
+}
+
+.book-card__meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-secondary);
+}
+
+.book-card__author {
+  font-style: italic;
+}
+
+/* Mobile : « Auteur · Catégorie » */
+.book-card__category::before {
+  content: " · ";
+}
+
+.book-card__action {
+  align-self: flex-start;
+  margin-top: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-accent-deep);
+}
+
+.book-card__action:hover {
+  text-decoration: underline;
+}
+
+/* Tablette et plus : catégorie sous un filet fin */
+@media (min-width: 600px) {
+  .book-card__category {
+    display: block;
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-line);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  .book-card__category::before {
+    content: none;
+  }
+
+  .book-card__action {
+    margin-top: auto;
+    padding-top: var(--space-3);
+  }
+}

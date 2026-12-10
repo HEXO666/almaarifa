@@ -1,0 +1,26 @@
+<!-- catalogue-search : en-tête du catalogue + recherche en direct par titre ou auteur -->
+<section class="catalogue-search" aria-labelledby="catalogue-search-title">
+  <div class="container">
+    <header class="section-header">
+      <p class="eyebrow">Catalogue</p>
+      <h1 class="section-title" id="catalogue-search-title">Tous nos livres</h1>
+      <p class="section-lead">Cherchez un livre par son titre ou par son auteur et vérifiez aussitôt sa disponibilité.</p>
+    </header>
+
+    <form class="catalogue-search__form" role="search">
+      <label class="catalogue-search__label" for="catalogue-search-input">Rechercher un livre</label>
+      <div class="catalogue-search__box">
+        <svg class="catalogue-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </svg>
+        <input class="catalogue-search__input" id="catalogue-search-input" type="search" name="q"
+               placeholder="Titre ou auteur… (ex. Hugo, prince)" autocomplete="off"
+               aria-describedby="catalogue-search-status">
+        <button class="catalogue-search__clear" type="button" hidden>Effacer</button>
+      </div>
+    </form>
+
+    <p class="catalogue-search__status" id="catalogue-search-status" role="status" aria-live="polite"></p>
+  </div>
+</section>

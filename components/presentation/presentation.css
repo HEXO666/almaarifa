@@ -1,0 +1,128 @@
+/* ==========================================================================
+   presentation.css — Texte de présentation à gauche, fiche des horaires
+   (carte sombre à filet doré) à droite. Empilés sur mobile.
+   ========================================================================== */
+
+.presentation {
+  padding-bottom: 0;
+}
+
+.presentation__layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .presentation__layout {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+  }
+}
+
+.presentation__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Carte des horaires --- */
+.presentation__card {
+  padding: var(--space-5);
+  background: var(--color-dark);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  outline: 1px solid rgba(162, 123, 92, 0.65);
+  outline-offset: -8px;
+  color: #E6E1D5;
+}
+
+@media (min-width: 600px) {
+  .presentation__card {
+    padding: var(--space-6);
+  }
+}
+
+.presentation__hours {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.presentation__hours-title {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-paper);
+}
+
+.presentation__hours th,
+.presentation__hours td {
+  padding: var(--space-3) 0;
+  border-bottom: 1px dashed rgba(217, 187, 155, 0.3);
+}
+
+.presentation__hours tr:last-child th,
+.presentation__hours tr:last-child td {
+  border-bottom: 0;
+}
+
+.presentation__hours th {
+  font-weight: 400;
+  text-align: left;
+}
+
+.presentation__hours td {
+  font-weight: 700;
+  text-align: right;
+  color: var(--color-gold);
+}
+
+.presentation__row--closed td {
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Jour actuel (ajouté par presentation.js) */
+.presentation__row--today th {
+  color: var(--color-paper);
+  font-weight: 700;
+}
+
+.presentation__today {
+  margin-left: var(--space-2);
+  padding: 0 0.45rem;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-gold);
+  vertical-align: middle;
+}
+
+.presentation__status {
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(217, 187, 155, 0.3);
+  font-size: 0.88rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.presentation__status:empty {
+  display: none;
+}
+
+.presentation__status--open::before {
+  content: "● ";
+  color: #9DB58F;
+}
+
+.presentation__status--closed::before {
+  content: "● ";
+  color: #D98A8C;
+}
+
+.presentation .ornament {
+  margin-top: var(--space-7);
+  margin-bottom: 0;
+}

@@ -1,0 +1,36 @@
+<!-- presentation : à propos de la bibliothèque + tableau des horaires d'ouverture -->
+<section class="presentation section" aria-labelledby="presentation-title">
+  <div class="container">
+    <div class="presentation__layout">
+      <div class="presentation__text">
+        <p class="eyebrow">Présentation</p>
+        <h2 class="section-title" id="presentation-title">Un refuge pour les lecteurs</h2>
+        <p>La Bibliothèque Al Maarifa accueille élèves et enseignants dans une salle de lecture calme, entourée de romans, de grands classiques, d'ouvrages de sciences, d'histoire et de philosophie.</p>
+        <p>Le prêt est gratuit pour tous les lecteurs inscrits : choisissez un livre dans le catalogue, puis envoyez votre demande d'emprunt.</p>
+      </div>
+
+      <div class="presentation__card">
+        <table class="presentation__hours">
+          <caption class="presentation__hours-title">Horaires d'ouverture</caption>
+          <tbody>
+            <tr class="presentation__row" data-days="1,2,3,4,5">
+              <th scope="row">Lundi – Vendredi</th>
+              <td>9h – 18h</td>
+            </tr>
+            <tr class="presentation__row" data-days="6">
+              <th scope="row">Samedi</th>
+              <td>9h – 13h</td>
+            </tr>
+            <tr class="presentation__row presentation__row--closed" data-days="0">
+              <th scope="row">Dimanche</th>
+              <td>Fermé</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="presentation__status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="ornament" aria-hidden="true"><span class="ornament__mark">·◇·</span></div>
+  </div>
+</section>

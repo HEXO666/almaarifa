@@ -1,0 +1,30 @@
+<!-- navbar : menu commun aux 4 pages (logo, liens, bouton « burger » sur mobile) -->
+<a class="navbar__skip" href="#contenu">Aller au contenu</a>
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a class="navbar__brand" href="index.html">
+      <svg class="navbar__logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <rect x="3" y="4" width="4" height="16" rx="0.5" />
+        <rect x="8" y="3" width="4" height="17" rx="0.5" />
+        <path d="M14.3 5.4l3.5-1 3.6 15.3-3.5 0.9z" />
+        <path d="M2 20.5h20" />
+      </svg>
+      <span>Al Maarifa</span>
+    </a>
+
+    <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="navbar-menu" aria-label="Ouvrir le menu">
+      <span class="navbar__toggle-bar"></span>
+      <span class="navbar__toggle-bar"></span>
+      <span class="navbar__toggle-bar"></span>
+    </button>
+
+    <nav class="navbar__nav" id="navbar-menu" aria-label="Menu principal">
+      <ul class="navbar__list">
+        <li><a class="navbar__link" href="index.html" data-page="index">Accueil</a></li>
+        <li><a class="navbar__link" href="catalogue.html" data-page="catalogue">Catalogue</a></li>
+        <li><a class="navbar__link" href="regles.html" data-page="regles">Règles d'emprunt</a></li>
+        <li><a class="navbar__link" href="demande.html" data-page="demande">Demande d'emprunt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

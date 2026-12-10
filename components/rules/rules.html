@@ -1,0 +1,83 @@
+<!-- rules : règlement complet (conditions, durée, nombre de livres, renouvellement, retards) -->
+<section class="rules section" aria-labelledby="rules-title">
+  <div class="container">
+    <header class="section-header">
+      <p class="eyebrow">Règlement intérieur</p>
+      <h1 class="section-title" id="rules-title">Règles d'emprunt</h1>
+      <p class="section-lead">Pour que chaque lecteur profite des livres, quelques règles simples s'appliquent à tous les emprunts.</p>
+    </header>
+
+    <ul class="rules__stats">
+      <li class="rules__stat">
+        <span class="rules__stat-number">3</span>
+        <span class="rules__stat-label">livres au maximum</span>
+      </li>
+      <li class="rules__stat">
+        <span class="rules__stat-number">14</span>
+        <span class="rules__stat-label">jours de prêt</span>
+      </li>
+      <li class="rules__stat">
+        <span class="rules__stat-number">1</span>
+        <span class="rules__stat-label">renouvellement de 7 jours</span>
+      </li>
+    </ul>
+
+    <!-- Dates calculées par rules.js -->
+    <p class="rules__today" aria-live="polite"></p>
+
+    <div class="ornament" aria-hidden="true"><span class="ornament__mark">❦</span></div>
+
+    <ol class="rules__articles">
+      <li class="rules__article">
+        <h2 class="rules__article-title"><span class="rules__numeral" aria-hidden="true">I</span>Conditions d'emprunt</h2>
+        <ul class="rules__points">
+          <li>La <strong>carte de lecteur est obligatoire</strong> pour tout emprunt. Elle est strictement personnelle.</li>
+          <li>La demande se fait en ligne avec la référence du livre (ex. LIV-001), puis le livre est retiré au comptoir sur présentation de la carte.</li>
+          <li>Seuls les livres marqués « Disponible » dans le catalogue peuvent être empruntés.</li>
+        </ul>
+      </li>
+
+      <li class="rules__article">
+        <h2 class="rules__article-title"><span class="rules__numeral" aria-hidden="true">II</span>Nombre de livres</h2>
+        <ul class="rules__points">
+          <li>Chaque lecteur peut emprunter <strong>3 livres au maximum à la fois</strong>.</li>
+          <li>Pour un nouvel emprunt au-delà de cette limite, il faut d'abord rendre un livre.</li>
+        </ul>
+      </li>
+
+      <li class="rules__article">
+        <h2 class="rules__article-title"><span class="rules__numeral" aria-hidden="true">III</span>Durée du prêt</h2>
+        <ul class="rules__points">
+          <li>Le prêt dure <strong>14 jours</strong> à compter du retrait du livre.</li>
+          <li>Le livre doit être rendu au comptoir au plus tard à la date de retour.</li>
+        </ul>
+      </li>
+
+      <li class="rules__article">
+        <h2 class="rules__article-title"><span class="rules__numeral" aria-hidden="true">IV</span>Renouvellement</h2>
+        <ul class="rules__points">
+          <li>Le prêt peut être renouvelé <strong>une seule fois, pour 7 jours</strong>.</li>
+          <li>Le renouvellement n'est possible que si le livre <strong>n'est pas réservé</strong> par un autre lecteur.</li>
+          <li>Il doit être demandé avant la date de retour.</li>
+        </ul>
+      </li>
+
+      <li class="rules__article rules__article--warning">
+        <h2 class="rules__article-title"><span class="rules__numeral" aria-hidden="true">V</span>Retards et pénalités</h2>
+        <ul class="rules__points">
+          <li>Chaque <strong>semaine de retard</strong> entraîne <strong>une semaine de suspension</strong> du droit d'emprunt. Exemple : 2 semaines de retard = 2 semaines sans emprunt.</li>
+          <li>Un livre <strong>abîmé ou perdu</strong> doit être <strong>remplacé</strong> par le lecteur.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <aside class="rules__cta" aria-labelledby="rules-cta-title">
+      <h2 class="rules__cta-title" id="rules-cta-title">Prêt à emprunter ?</h2>
+      <p>Choisissez un livre dans le catalogue, notez sa référence et envoyez votre demande.</p>
+      <div class="rules__cta-actions">
+        <a class="btn" href="demande.html">Faire une demande d'emprunt</a>
+        <a class="link-arrow rules__cta-link" href="catalogue.html">Parcourir le catalogue →</a>
+      </div>
+    </aside>
+  </div>
+</section>

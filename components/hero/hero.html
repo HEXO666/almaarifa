@@ -1,0 +1,28 @@
+<!-- hero : bandeau d'accueil (nom de la bibliothèque, bienvenue, barre de recherche, étagère décorative) -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <p class="hero__tagline">Depuis les rayonnages jusqu'à vos mains</p>
+    <h1 class="hero__title" id="hero-title">Bibliothèque Al Maarifa</h1>
+    <div class="ornament ornament--short" aria-hidden="true"><span class="ornament__mark">·◇·</span></div>
+    <p class="hero__welcome">Bienvenue ! Installez-vous, flânez entre les rayons et laissez-vous guider par les grands auteurs.</p>
+
+    <!-- Sans JavaScript, ce formulaire mène quand même à catalogue.html?q=... -->
+    <form class="hero__search" role="search" action="catalogue.html" method="get">
+      <label class="visually-hidden" for="hero-search-input">Rechercher un livre par titre ou auteur</label>
+      <svg class="hero__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </svg>
+      <input class="hero__input" id="hero-search-input" type="search" name="q"
+             placeholder="Rechercher par titre ou auteur…" autocomplete="off">
+      <button class="btn hero__button" type="submit">Rechercher</button>
+    </form>
+    <p class="hero__hint">Les résultats se mettent à jour pendant la saisie.</p>
+  </div>
+
+  <!-- Étagère décorative : les livres sont ajoutés par hero.js -->
+  <div class="hero__shelf" aria-hidden="true">
+    <div class="hero__books"></div>
+    <div class="hero__plank"></div>
+  </div>
+</section>

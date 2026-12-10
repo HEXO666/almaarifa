@@ -1,0 +1,172 @@
+/* ==========================================================================
+   hero.css — Bandeau d'accueil : fond ardoise, titre en Playfair,
+   barre de recherche « papier » et étagère de livres en pur CSS.
+   ========================================================================== */
+
+.hero {
+  padding-top: var(--space-7);
+  overflow: hidden;
+  text-align: center;
+  color: var(--color-paper);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+    var(--color-secondary);
+}
+
+.hero__tagline {
+  margin-bottom: var(--space-2);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-gold);
+}
+
+.hero__title {
+  margin-bottom: 0;
+  font-size: clamp(2.2rem, 7vw, 3.5rem);
+  font-weight: 800;
+  color: var(--color-paper);
+}
+
+.hero .ornament {
+  margin-block: var(--space-3) var(--space-4);
+  color: var(--color-accent);
+}
+
+.hero__welcome {
+  max-width: 34rem;
+  margin: 0 auto var(--space-5);
+  color: #E6E1D5;
+}
+
+/* --- Barre de recherche --- */
+.hero__search {
+  display: flex;
+  align-items: center;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0.3rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero__search:focus-within {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.hero__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-inline: var(--space-3) var(--space-2);
+  color: var(--color-accent-deep);
+}
+
+.hero__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.hero__input::placeholder {
+  color: #7C7466;
+}
+
+.hero__input:focus {
+  outline: none; /* le contour est porté par .hero__search:focus-within */
+}
+
+.hero__button {
+  flex: none;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 600px) {
+  .hero__button {
+    padding-inline: 1.2rem;
+  }
+}
+
+.hero__hint {
+  margin: var(--space-3) 0 0;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+/* --- Étagère décorative --- */
+.hero__shelf {
+  margin-top: var(--space-6);
+}
+
+.hero__books {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 78px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-inline: var(--space-4);
+  overflow: hidden;
+}
+
+.hero__plank {
+  height: 12px;
+  background: linear-gradient(#A27B5C, #7A5A41);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.hero__book {
+  position: relative;
+  flex: none;
+  border-radius: 2px 2px 0 0;
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.2), inset 2px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Bandes dorées sur certains dos */
+.hero__book--banded::before,
+.hero__book--banded::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(217, 187, 155, 0.75);
+}
+
+.hero__book--banded::before { top: 12%; }
+.hero__book--banded::after  { top: 18%; }
+
+/* Livre penché */
+.hero__book--lean {
+  margin-inline: 4px;
+  transform: rotate(-7deg);
+  transform-origin: bottom right;
+}
+
+/* Hauteurs, largeurs et couleurs (choisies par hero.js) */
+.hero__book--h1 { height: 44px; }
+.hero__book--h2 { height: 52px; }
+.hero__book--h3 { height: 58px; }
+.hero__book--h4 { height: 64px; }
+.hero__book--h5 { height: 70px; }
+
+.hero__book--w1 { width: 11px; }
+.hero__book--w2 { width: 15px; }
+.hero__book--w3 { width: 19px; }
+
+.hero__book--c1 { background: var(--spine-1); }
+.hero__book--c2 { background: var(--spine-2); }
+.hero__book--c3 { background: var(--spine-3); }
+.hero__book--c4 { background: var(--spine-4); }
+.hero__book--c5 { background: #2A3335; }
+.hero__book--c6 { background: var(--spine-6); }
+.hero__book--c7 { background: #E2DAC8; }
+.hero__book--c8 { background: #7E2F2C; }

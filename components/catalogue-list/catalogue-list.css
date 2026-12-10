@@ -1,0 +1,51 @@
+/* ==========================================================================
+   catalogue-list.css — Grille du catalogue complet
+   1 colonne → 2 (600px) → 3 (960px) → 4 (1200px).
+   ========================================================================== */
+
+.catalogue-list {
+  padding-bottom: var(--space-8);
+}
+
+.catalogue-list__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 600px) {
+  .catalogue-list__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .catalogue-list__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .catalogue-list__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Apparition douce des fiches à chaque nouvelle recherche */
+.catalogue-list__item {
+  animation: catalogue-list-fade 0.25s ease both;
+}
+
+@keyframes catalogue-list-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalogue-list__item {
+    animation: none;
+  }
+}

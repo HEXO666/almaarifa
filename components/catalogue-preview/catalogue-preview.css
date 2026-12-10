@@ -1,0 +1,41 @@
+/* ==========================================================================
+   catalogue-preview.css — Grille de fiches de l'accueil
+   1 colonne (mobile) → 2 colonnes (600px) → 4 colonnes (960px).
+   ========================================================================== */
+
+.catalogue-preview__count {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.catalogue-preview__count--empty {
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.catalogue-preview__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 600px) {
+  .catalogue-preview__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .catalogue-preview__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.catalogue-preview__more {
+  margin: var(--space-6) 0 0;
+  text-align: center;
+}

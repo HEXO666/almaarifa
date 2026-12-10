@@ -1,0 +1,128 @@
+/* ==========================================================================
+   demande-form.css — Fiche de demande sur papier, liseré sombre en haut.
+   Champs avec erreurs en rouge, message de résultat en dessous.
+   Variante --compact : uniquement la fiche (insérée dans cta-demande).
+   ========================================================================== */
+
+.demande-form__layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .demande-form__layout {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+  }
+}
+
+.demande-form__tips {
+  margin: 0 0 var(--space-5);
+  padding-left: var(--space-5);
+}
+
+.demande-form__tips li {
+  margin-bottom: var(--space-1);
+}
+
+.demande-form__tips li::marker {
+  content: "❦  ";
+  color: var(--color-accent);
+}
+
+/* --- Variante compacte (accueil) --- */
+.demande-form--compact {
+  padding: 0;
+}
+
+.demande-form--compact .demande-form__layout {
+  display: block;
+  padding: 0;
+}
+
+/* --- La fiche --- */
+.demande-form__card {
+  padding: var(--space-5);
+  background: var(--color-paper);
+  border-top: 5px solid var(--color-dark);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 600px) {
+  .demande-form__card {
+    padding: var(--space-6);
+  }
+}
+
+.demande-form__title {
+  margin-bottom: var(--space-5);
+  font-size: 1.35rem;
+}
+
+.demande-form__field {
+  margin-bottom: var(--space-4);
+}
+
+.demande-form__label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.demande-form__input {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  background: var(--color-paper-soft);
+  border: 1px solid #B3A893;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.demande-form__input::placeholder {
+  color: #8A8274;
+}
+
+.demande-form__input:focus {
+  outline: none;
+  border-color: var(--color-accent-deep);
+  box-shadow: 0 0 0 3px rgba(162, 123, 92, 0.35);
+}
+
+.demande-form__input--ref {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.demande-form__input--ref::placeholder {
+  text-transform: none;
+}
+
+/* Champ invalide */
+.demande-form__input--invalid,
+.demande-form__input--invalid:focus {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 1px var(--color-danger);
+}
+
+.demande-form__error {
+  margin: var(--space-1) 0 0;
+  font-size: 0.85rem;
+  color: var(--color-danger);
+}
+
+.demande-form__error:empty {
+  display: none;
+}
+
+.demande-form__submit {
+  margin-top: var(--space-2);
+}
+
+/* Message de résultat */
+.demande-form__result:not(:empty) {
+  margin-top: var(--space-4);
+}

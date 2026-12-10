@@ -1,0 +1,161 @@
+/* ==========================================================================
+   rules.css — Page du règlement : chiffres clés, articles numérotés en
+   chiffres romains sur fiches papier, encadré final d'invitation.
+   ========================================================================== */
+
+/* --- Chiffres clés --- */
+.rules__stats {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 600px) {
+  .rules__stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.rules__stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-dark);
+  border-radius: var(--radius-sm);
+  outline: 1px solid rgba(162, 123, 92, 0.6);
+  outline-offset: -6px;
+  color: var(--color-paper);
+}
+
+@media (min-width: 600px) {
+  .rules__stat {
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-5) var(--space-4);
+    text-align: center;
+  }
+}
+
+.rules__stat-number {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-gold);
+}
+
+.rules__stat-label {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+}
+
+/* --- Dates de retour calculées --- */
+.rules__today {
+  max-width: 46rem;
+  margin: var(--space-5) auto 0;
+  font-style: italic;
+  text-align: center;
+  color: var(--color-secondary);
+}
+
+.rules__today:empty {
+  display: none;
+}
+
+/* --- Articles --- */
+.rules__articles {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 960px) {
+  .rules__articles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+.rules__article {
+  padding: var(--space-5);
+  background: var(--color-paper);
+  border-left: 6px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.rules__article--warning {
+  border-left-color: var(--color-danger);
+}
+
+.rules__article-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 1.3rem;
+}
+
+.rules__numeral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  font-size: 0.85rem;
+  color: var(--color-accent-deep);
+}
+
+.rules__points {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.rules__points li {
+  margin-bottom: var(--space-2);
+}
+
+.rules__points li:last-child {
+  margin-bottom: 0;
+}
+
+.rules__points li::marker {
+  color: var(--color-accent);
+}
+
+/* --- Encadré final --- */
+.rules__cta {
+  margin-top: var(--space-7);
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-secondary);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: #E6E1D5;
+}
+
+.rules__cta-title {
+  color: var(--color-paper);
+}
+
+.rules__cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4) var(--space-5);
+}
+
+.rules__cta-link {
+  color: var(--color-gold);
+}
+
+.rules__cta-link:hover {
+  color: var(--color-paper);
+}

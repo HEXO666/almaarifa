@@ -1,0 +1,169 @@
+/* ==========================================================================
+   navbar.css — Barre de menu en bois sombre, collée en haut de l'écran.
+   Mobile : menu déroulant ouvert par le bouton « burger ».
+   À partir de 760px : liens alignés à droite.
+   ========================================================================== */
+
+/* L'emplacement lui-même reste collé en haut pendant le défilement */
+[data-component="navbar"] {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar {
+  position: relative;
+  background: var(--color-dark);
+  border-bottom: 4px double rgba(162, 123, 92, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+}
+
+/* Lien d'évitement : visible seulement au clavier */
+.navbar__skip {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-paper);
+  color: var(--color-dark);
+  font-weight: 700;
+}
+
+.navbar__skip:focus {
+  left: var(--space-4);
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-paper);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar__brand:hover {
+  color: var(--color-gold);
+}
+
+.navbar__logo {
+  width: 26px;
+  height: 26px;
+  color: var(--color-gold);
+}
+
+/* --- Bouton burger --- */
+.navbar__toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 11px;
+  background: transparent;
+  border: 1px solid rgba(217, 187, 155, 0.45);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.navbar__toggle-bar {
+  display: block;
+  height: 2px;
+  background: var(--color-paper);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.navbar--open .navbar__toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar--open .navbar__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar--open .navbar__toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --- Menu (mobile : panneau sous la barre) --- */
+.navbar__nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  background: var(--color-dark);
+  border-bottom: 4px double rgba(162, 123, 92, 0.85);
+}
+
+.navbar--open .navbar__nav {
+  display: block;
+}
+
+.navbar__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__link {
+  display: block;
+  padding: var(--space-3) var(--space-1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-paper);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.navbar__link:hover {
+  color: var(--color-gold);
+}
+
+.navbar__link--active {
+  color: var(--color-gold);
+}
+
+/* --- Écrans moyens et grands : menu horizontal --- */
+@media (min-width: 760px) {
+  .navbar__toggle {
+    display: none;
+  }
+
+  .navbar__nav,
+  .navbar--open .navbar__nav {
+    display: block;
+    position: static;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .navbar__list {
+    flex-direction: row;
+    gap: var(--space-5);
+  }
+
+  .navbar__link {
+    padding: var(--space-2) var(--space-1);
+    border-bottom: 2px solid transparent;
+  }
+
+  .navbar__link--active {
+    border-bottom-color: var(--color-accent);
+  }
+}

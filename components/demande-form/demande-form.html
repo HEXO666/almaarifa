@@ -1,0 +1,53 @@
+<!-- demande-form : formulaire de demande d'emprunt (nom, e-mail, référence) avec vérification.
+     L'attribut data-compact sur l'emplacement masque l'introduction (utilisé sur l'accueil). -->
+<section class="demande-form section" aria-labelledby="demande-form-title">
+  <div class="container demande-form__layout">
+    <div class="demande-form__intro">
+      <p class="eyebrow">Demande d'emprunt</p>
+      <h1 class="section-title">Emprunter un livre</h1>
+      <p>Remplissez la fiche avec la référence du livre (ex. LIV-001). Sa disponibilité est vérifiée dès l'envoi de votre demande.</p>
+
+      <ul class="demande-form__tips">
+        <li>Carte de lecteur obligatoire pour retirer le livre au comptoir.</li>
+        <li>3 livres au maximum en même temps.</li>
+        <li>Prêt de 14 jours, renouvelable une fois.</li>
+      </ul>
+
+      <p><a class="link-arrow" href="catalogue.html">Trouver une référence dans le catalogue →</a></p>
+    </div>
+
+    <div class="demande-form__card">
+      <h2 class="demande-form__title" id="demande-form-title">Fiche de demande</h2>
+
+      <form class="demande-form__form" novalidate>
+        <div class="demande-form__field">
+          <label class="demande-form__label" for="demande-nom">Nom du lecteur</label>
+          <input class="demande-form__input" id="demande-nom" name="nom" type="text"
+                 autocomplete="name" placeholder="Ex. Yasmine El Idrissi"
+                 aria-describedby="demande-nom-error" required>
+          <p class="demande-form__error" id="demande-nom-error"></p>
+        </div>
+
+        <div class="demande-form__field">
+          <label class="demande-form__label" for="demande-email">Adresse e-mail</label>
+          <input class="demande-form__input" id="demande-email" name="email" type="email"
+                 autocomplete="email" placeholder="nom@exemple.ma"
+                 aria-describedby="demande-email-error" required>
+          <p class="demande-form__error" id="demande-email-error"></p>
+        </div>
+
+        <div class="demande-form__field">
+          <label class="demande-form__label" for="demande-reference">Référence du livre</label>
+          <input class="demande-form__input demande-form__input--ref" id="demande-reference" name="reference" type="text"
+                 autocomplete="off" placeholder="LIV-001" maxlength="7"
+                 aria-describedby="demande-reference-error" required>
+          <p class="demande-form__error" id="demande-reference-error"></p>
+        </div>
+
+        <button class="btn btn--block demande-form__submit" type="submit">Envoyer la demande</button>
+      </form>
+
+      <div class="demande-form__result" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>

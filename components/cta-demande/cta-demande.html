@@ -1,0 +1,21 @@
+<!-- cta-demande : appel à l'action vers la demande d'emprunt (accueil).
+     À droite, le composant demande-form est réutilisé en version compacte. -->
+<section class="cta-demande section" aria-labelledby="cta-demande-title">
+  <div class="container cta-demande__layout">
+    <div class="cta-demande__text">
+      <p class="eyebrow">Demande d'emprunt</p>
+      <h2 class="section-title" id="cta-demande-title">Un livre vous attend ?</h2>
+      <p>Notez la référence inscrite sur la fiche du livre (ex. LIV-001) et envoyez votre demande : sa disponibilité est vérifiée aussitôt.</p>
+      <a class="btn cta-demande__button" href="demande.html">Faire une demande d'emprunt</a>
+
+      <p class="cta-demande__examples-title">Exemples de messages</p>
+      <ul class="cta-demande__examples">
+        <li class="alert alert--success"><strong>Demande enregistrée.</strong> Le livre est disponible : vous pouvez le retirer au comptoir.</li>
+        <li class="alert alert--warning"><strong>Livre indisponible.</strong> Cet ouvrage est déjà emprunté, réessayez plus tard.</li>
+        <li class="alert alert--error"><strong>Référence introuvable.</strong> Vérifiez le format (ex. LIV-001).</li>
+      </ul>
+    </div>
+
+    <div class="cta-demande__form" data-component="demande-form" data-compact></div>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+/* ==========================================================================
+   footer.css — Pied de page en bois sombre, filet double couleur cuir en haut.
+   1 colonne sur mobile, 3 colonnes à partir de 760px.
+   ========================================================================== */
+
+.footer {
+  padding-top: var(--space-7);
+  background: var(--color-dark);
+  border-top: 4px double var(--color-accent);
+  color: #E6E1D5;
+  font-size: 0.92rem;
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 760px) {
+  .footer__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.footer__brand {
+  margin-bottom: var(--space-1);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-paper);
+}
+
+.footer__motto {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+.footer__heading {
+  margin-bottom: var(--space-3);
+  font-size: 1rem;
+  color: var(--color-gold);
+}
+
+.footer__address {
+  font-style: normal;
+  line-height: 1.9;
+}
+
+.footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.9;
+}
+
+.footer__link {
+  color: #E6E1D5;
+}
+
+.footer__link:hover,
+.footer__link[aria-current="page"] {
+  color: var(--color-gold);
+}
+
+.footer__copy {
+  margin: var(--space-6) 0 0;
+  padding: var(--space-4) 0;
+  border-top: 1px solid rgba(217, 187, 155, 0.3);
+  font-size: 0.82rem;
+  font-style: italic;
+  text-align: center;
+  color: #CFC8B9;
+}
